@@ -18,12 +18,6 @@ static const char *TAG = "battery_lvgl";
 #define BOARD_I2C_SDA           GPIO_NUM_15
 #define BOARD_I2C_SCL           GPIO_NUM_7
 
-#if LVGL_VERSION_MAJOR >= 9
-#define LV_ACTIVE_SCREEN() lv_screen_active()
-#else
-#define LV_ACTIVE_SCREEN() lv_scr_act()
-#endif
-
 static lv_obj_t *battery_label;
 static esp_io_expander_handle_t io_expander;
 
@@ -142,7 +136,7 @@ void app_main(void)
     }
 
     if (bsp_display_lock(0)) {
-        lv_obj_t *screen = LV_ACTIVE_SCREEN();
+        lv_obj_t *screen = lv_screen_active();
         lv_obj_set_style_bg_color(screen, lv_color_hex(0x101418), LV_PART_MAIN);
 
         battery_label = lv_label_create(screen);

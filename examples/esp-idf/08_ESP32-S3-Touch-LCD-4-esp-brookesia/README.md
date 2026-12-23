@@ -12,8 +12,8 @@ This is a touch-driven UI example. ESP32-S3-LCD-4 does not populate GT911, so fl
 | --- | --- |
 | `waveshare/esp32_s3_touch_lcd_4` | `3.0.0` |
 | `espressif/esp_lvgl_port` | `^2` |
-| `espressif/esp-brookesia` | `0.4.2` |
-| ESP-IDF | `>=5.1.0` |
+| `espressif/esp-brookesia` | `0.5.0` |
+| `lvgl/lvgl` | `9.2.2` |
 
 ### Example Structure
 

@@ -1,0 +1,9 @@
+menu "LCD demo"
+    config EXAMPLE_LVGL_WIDGETS
+        bool "Show interactive widgets instead of the benchmark"
+        depends on LV_USE_DEMO_WIDGETS
+        default n
+        help
+            Run the LVGL widgets demo with touch input. Leave disabled to
+            measure rendering performance with the benchmark.
+endmenu

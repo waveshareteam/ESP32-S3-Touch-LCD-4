@@ -3,6 +3,7 @@
 [中文](README_CN.md)
 
 This example verifies display startup and rendering behavior with LVGL v9 on ESP32-S3-Touch-LCD-4. It starts the Waveshare BSP display stack and runs `lv_demo_benchmark()`.
+Select **LCD demo → Show interactive widgets instead of the benchmark** in `idf.py menuconfig` to run `lv_demo_widgets()`.
 
 ESP32-S3-LCD-4 shares the LCD and peripheral paths but does not populate GT911. The benchmark itself is display-focused, but the BSP startup path is touch-capable; adapt startup if the LCD-only board must skip GT911 probing.
 

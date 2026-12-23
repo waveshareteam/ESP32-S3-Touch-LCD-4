@@ -124,8 +124,7 @@ arduino-cli compile \
 | [03_RTC_Test](examples/esp-idf/03_RTC_Test/README_CN.md) | PCF85063A 时间/日期读写和闹钟中断 | 两款 |
 | [04_TWAIreceive](examples/esp-idf/04_TWAIreceive/README_CN.md) | TWAI/CAN 接收和帧回传 | 两款 |
 | [05_TWAItransmit](examples/esp-idf/05_TWAItransmit/README_CN.md) | TWAI/CAN 周期发送测试帧 | 两款 |
-| [06_lvgl_demo_v8](examples/esp-idf/06_lvgl_demo_v8/README_CN.md) | BSP 显示初始化和 LVGL v8 widgets | Touch 版直接使用；LCD-only 需适配 BSP 启动 |
-| [07_lvgl_demo_v9](examples/esp-idf/07_lvgl_demo_v9/README_CN.md) | BSP 显示初始化和 LVGL v9 benchmark | Touch 版直接使用；LCD-only 需适配 BSP 启动 |
+| [07_lvgl_demo_v9](examples/esp-idf/07_lvgl_demo_v9/README_CN.md) | BSP 显示初始化和 LVGL v9 性能测试和控件演示 | Touch 版直接使用；LCD-only 需适配 BSP 启动 |
 | [08_ESP32-S3-Touch-LCD-4-esp-brookesia](examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia/README_CN.md) | ESP-Brookesia Phone UI、计算器、画板和 CAN 任务 | 推荐触摸版 |
 | [09_BatteryVoltage_LVGL](examples/esp-idf/09_BatteryVoltage_LVGL/README_CN.md) | 使用 LVGL 显示电池电压采样 | 两款 |
 
@@ -155,11 +154,11 @@ arduino-cli compile \
 
 | 开发框架 | 版本 | 第一方固件构建数 |
 | --- | --- | ---: |
-| ESP-IDF | `v6.1.1` | 10 |
+| ESP-IDF | `v6.1.1` | 9 |
 | Arduino-ESP32 | `3.3.11` | 13 |
 
 [Build Examples 工作流](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml)
-始终显示轻量 route 与 aggregate `ci-status` 状态，并按需运行最多 23 个固件构建任务。
+始终显示轻量 route 与 aggregate `ci-status` 状态，并按需运行最多 22 个固件构建任务。
 每个成功构建都会打包为可直接烧录的 artifact。
 [Test Repository Tools 工作流](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/repository-tools.yml)
 负责验证示例发现、选择器和发布工具。

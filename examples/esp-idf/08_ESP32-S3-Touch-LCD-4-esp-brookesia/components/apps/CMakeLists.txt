@@ -11,6 +11,4 @@ target_compile_options(
     ${COMPONENT_LIB}
     PRIVATE
         -Wno-format
-        -Wno-incompatible-pointer-types
-        -Wno-int-conversion
         -DLV_LVGL_H_INCLUDE_SIMPLE)

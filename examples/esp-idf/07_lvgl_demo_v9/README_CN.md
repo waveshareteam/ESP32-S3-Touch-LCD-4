@@ -3,6 +3,7 @@
 [English](README.md)
 
 本示例用于验证 ESP32-S3-Touch-LCD-4 在 LVGL v9 下的显示初始化和渲染性能。程序启动 Waveshare BSP 显示栈后运行 `lv_demo_benchmark()`。
+在 `idf.py menuconfig` 的 **LCD demo** 中启用 **Show interactive widgets instead of the benchmark** 可运行 `lv_demo_widgets()`。
 
 ESP32-S3-LCD-4 共用 LCD 和外设路径，但不带 GT911。benchmark 本身以显示为主，不过 BSP 启动路径具备触摸初始化能力；如果无触摸板需要跳过 GT911 探测，请先适配启动流程。
 

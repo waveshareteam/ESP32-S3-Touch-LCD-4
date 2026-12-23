@@ -64,9 +64,11 @@ void app_main(void)
 
     bsp_display_lock(0);
 
-    // lv_demo_music();
+#if CONFIG_EXAMPLE_LVGL_WIDGETS
+    lv_demo_widgets();
+#else
     lv_demo_benchmark();
-    // lv_demo_widgets();
+#endif
 
     bsp_display_unlock();
 }

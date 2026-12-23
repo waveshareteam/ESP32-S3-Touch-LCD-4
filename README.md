@@ -129,8 +129,7 @@ arduino-cli compile \
 | [03_RTC_Test](examples/esp-idf/03_RTC_Test/) | PCF85063A time/date access and alarm interrupt | Both |
 | [04_TWAIreceive](examples/esp-idf/04_TWAIreceive/) | TWAI/CAN receive and frame echo | Both |
 | [05_TWAItransmit](examples/esp-idf/05_TWAItransmit/) | TWAI/CAN periodic frame transmission | Both |
-| [06_lvgl_demo_v8](examples/esp-idf/06_lvgl_demo_v8/) | BSP display startup and LVGL v8 widgets | Touch direct; adapt LCD-only BSP startup |
-| [07_lvgl_demo_v9](examples/esp-idf/07_lvgl_demo_v9/) | BSP display startup and LVGL v9 benchmark | Touch direct; adapt LCD-only BSP startup |
+| [07_lvgl_demo_v9](examples/esp-idf/07_lvgl_demo_v9/) | BSP display startup and LVGL v9 benchmark and widgets | Touch direct; adapt LCD-only BSP startup |
 | [08_ESP32-S3-Touch-LCD-4-esp-brookesia](examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia/) | ESP-Brookesia Phone UI, calculator, drawing, and CAN task | Touch recommended |
 | [09_BatteryVoltage_LVGL](examples/esp-idf/09_BatteryVoltage_LVGL/) | Battery-voltage sampling displayed with LVGL | Both |
 
@@ -160,12 +159,12 @@ library examples are intentionally excluded from the product CI matrix.
 
 | Surface | Version | First-party firmware builds |
 | --- | --- | ---: |
-| ESP-IDF | `v6.1.1` | 10 |
+| ESP-IDF | `v6.1.1` | 9 |
 | Arduino-ESP32 | `3.3.11` | 13 |
 
 The
 [Build Examples workflow](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml)
-runs a change classifier and stable `ci-status` check, with at most 23 firmware build jobs for the full matrix. Markdown-only changes skip builds; direct source changes select only their owning example, while shared or unknown source inputs conservatively expand coverage. Every successful build is packaged as a flashable artifact.
+runs a change classifier and stable `ci-status` check, with at most 22 firmware build jobs for the full matrix. Markdown-only changes skip builds; direct source changes select only their owning example, while shared or unknown source inputs conservatively expand coverage. Every successful build is packaged as a flashable artifact.
 The companion
 [Test Repository Tools workflow](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/repository-tools.yml)
 checks example discovery, selectors, and release tooling.

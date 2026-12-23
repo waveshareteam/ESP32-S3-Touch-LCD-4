@@ -16,11 +16,7 @@
 #include "bsp/display.h"
 #include "bsp/touch.h"
 #include "esp_brookesia.hpp"
-
-/* 这些是 `esp-brookesia` 库中的内置应用示例 */
-#include "app_examples/phone/simple_conf/src/phone_app_simple_conf.hpp"
-#include "app_examples/phone/complex_conf/src/phone_app_complex_conf.hpp"
-#include "app_examples/phone/squareline/src/phone_app_squareline.hpp"
+#include "private/esp_brookesia_utils.h"
 #include "apps.h"
 #include "can.hpp"
 #define ECHO_TEST_TXD (44)
@@ -166,7 +162,7 @@ extern "C" void app_main(void)
     assert(phone != nullptr && "Failed to create phone");
 
     ESP_Brookesia_PhoneStylesheet_t *stylesheet = nullptr;
-    stylesheet = new ESP_Brookesia_PhoneStylesheet_t ESP_BROOKESIA_PHONE_480_480_DARK_STYLESHEET();
+    stylesheet = new ESP_Brookesia_PhoneStylesheet_t(ESP_BROOKESIA_PHONE_480_480_DARK_STYLESHEET());
     ESP_BROOKESIA_CHECK_NULL_EXIT(stylesheet, "Create stylesheet failed");
 
     if (stylesheet != nullptr)
@@ -178,8 +174,8 @@ extern "C" void app_main(void)
     }
 
     ESP_BROOKESIA_CHECK_FALSE_EXIT(phone->setTouchDevice(bsp_display_get_input_dev()), "Set touch device failed");
-    phone->registerLvLockCallback((ESP_Brookesia_LvLockCallback_t)(bsp_display_lock), 0);
-    phone->registerLvUnlockCallback((ESP_Brookesia_LvUnlockCallback_t)(bsp_display_unlock));
+    phone->registerLvLockCallback((ESP_Brookesia_GUI_LockCallback_t)(bsp_display_lock), 0);
+    phone->registerLvUnlockCallback((ESP_Brookesia_GUI_UnlockCallback_t)(bsp_display_unlock));
     ESP_BROOKESIA_CHECK_FALSE_EXIT(phone->begin(), "Begin failed");
 
     Calculator *calculator = new Calculator();
@@ -198,7 +194,7 @@ extern "C" void app_main(void)
     // ESP_BROOKESIA_CHECK_NULL_EXIT(app_complex_conf, "Create app complex conf failed");
     // ESP_BROOKESIA_CHECK_FALSE_EXIT((phone->installApp(app_complex_conf) >= 0), "Install app complex conf failed");
 
-    PhoneAppSquareline *app_squareline = new PhoneAppSquareline();
+    PhoneAppSquareline *app_squareline = PhoneAppSquareline::getInstance();
     ESP_BROOKESIA_CHECK_NULL_EXIT(app_squareline, "Create app squareline failed");
     ESP_BROOKESIA_CHECK_FALSE_EXIT((phone->installApp(app_squareline) >= 0), "Install app squareline failed");
 
