@@ -1,43 +1,27 @@
-# TWAI/CAN Transmit Test
+# CAN transmission
 
-[中文](README_CN.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-This example verifies the TWAI/CAN transmit path on ESP32-S3-Touch-LCD-4. After initializing the ESP-IDF TWAI driver, it sends one standard CAN data frame every second. The frame ID is `0x123` and the payload is `11 22 33 44 55 66 77 88`.
+## What It Does
 
-### Hardware Connection
+Sends a standard eight-byte CAN frame once a second through TWAI.
 
-| Signal | GPIO | Description |
-| --- | --- | --- |
-| CAN TX | `GPIO6` | TWAI TX pin, defined in `components/can/can.h` |
-| CAN RX | `GPIO0` | TWAI RX pin, defined in `components/can/can.h` |
-| CAN bitrate | 500 kbit/s | `TWAI_TIMING_CONFIG_500KBITS()` |
-| Frame format | Standard data frame | ID `0x123`, DLC 8 |
+## Hardware Required
 
-Connect CAN_H/CAN_L to the same CAN bus and make sure proper termination is installed at the bus ends. Use a CAN analyzer as the receiver, or run `04_TWAIreceive` on another board.
+ESP32-S3-Touch-LCD-4 or ESP32-S3-LCD-4 and a second CAN node at 500 kbit/s.
 
-### Build And Run
+## How to Run
+
+In this directory with ESP-IDF v6.1.1 activated, run the following command.
 
 ```bash
-cd examples/esp-idf/05_TWAItransmit
-idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py set-target esp32s3 build flash monitor
 ```
 
-### Expected Behavior
+## Expected Result
 
-One frame is transmitted every second:
+The receiver sees identifier `0x123` with payload `11 22 33 44 55 66 77 88`.
 
-```text
-ID: 0x123
-Data: 11 22 33 44 55 66 77 88
-```
+## Troubleshooting
 
-The exact log format depends on the alert and transmit handling in `components/can/can.c`.
-
-### Troubleshooting
-
-- If transmission fails, make sure at least one other CAN node is present to provide ACK.
-- If the receiver does not see frames, confirm both sides use 500 kbit/s.
-- If bus error counters increase, check CAN_H/CAN_L wiring, termination, and common ground.
-- To change the test frame, edit `message.identifier`, `data_length_code`, and `message.data[]` in `main/main.c`.
+Normal mode needs another active node to acknowledge frames. Check the peer bitrate and bus termination if transmission fails.

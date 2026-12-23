@@ -1,51 +1,27 @@
-# ESP-Brookesia UI Example
+# ESP-Brookesia Phone
 
-[中文](README_CN.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-This example demonstrates a larger ESP-Brookesia Phone UI application structure on ESP32-S3-Touch-LCD-4. After starting BSP display and touch, it creates a 480 x 480 dark Phone UI and registers calculator and draw-panel apps. It also includes a CAN transmit task, making it a useful reference for a more complex project layout.
+## What It Does
 
-This is a touch-driven UI example. ESP32-S3-LCD-4 does not populate GT911, so flash this firmware to the LCD-only board only after adding an alternate input path or a no-touch navigation mode.
+Runs the 480 × 480 dark phone interface with a calculator, drawing pad, Simple Conf and SquareLine. Separate tasks send CAN and RS485 messages.
 
-### Dependencies
+## Hardware Required
 
-| Component | Version |
-| --- | --- |
-| `waveshare/esp32_s3_touch_lcd_4` | `3.0.0` |
-| `espressif/esp_lvgl_port` | `^2` |
-| `espressif/esp-brookesia` | `0.5.0` |
-| `lvgl/lvgl` | `9.2.2` |
+ESP32-S3-Touch-LCD-4 with GT911 touch. Optional peers can monitor CAN at 500 kbit/s and RS485 at 115200 baud.
 
-### Example Structure
+## How to Run
 
-| Path | Description |
-| --- | --- |
-| `main/main.cpp` | Display startup, I2C recovery, Brookesia Phone creation, app registration, and CAN task startup |
-| `components/apps/calculator` | Calculator app |
-| `components/apps/draw` | Draw-panel app |
-| `components/apps/*/assets` | App icon assets |
-| `components/can` | Small TWAI/CAN wrapper |
-
-### Quick-Reset Handling
-
-`main/main.cpp` recovers the I2C bus on `GPIO15`/`GPIO7` before calling `bsp_display_start()`. This reduces startup failures after quick resets when CH32 or related I2C display/touch devices retain stale state.
-
-### Build And Run
+In this directory with ESP-IDF v6.1.1 activated, run the following command.
 
 ```bash
-cd examples/esp-idf/08_ESP32-S3-Touch-LCD-4-esp-brookesia
-idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+idf.py set-target esp32s3 build flash monitor
 ```
 
-### Expected Behavior
+## Expected Result
 
-- The screen shows the ESP-Brookesia Phone UI.
-- Touch can open the calculator and draw-panel apps on ESP32-S3-Touch-LCD-4.
-- Serial monitor shows display startup, app registration, and CAN task logs.
+Tap the calculator keys or draw red lines with a finger. The board sends CAN frame `0x123` and `RS485 OK!` about once a second.
 
-### Troubleshooting
+## Troubleshooting
 
-- If the screen is dark, run [../ioexpander](../ioexpander/) first to verify CH32 backlight and reset control.
-- If Brookesia components fail to download or resolve, remove this example's `managed_components/` and build again.
-- If CAN bus errors appear, confirm that `GPIO_NUM_6`/`GPIO_NUM_0` in `components/can/can.hpp` match the hardware wiring and that another node is present to provide ACK.
+Phone navigation needs touch input. Keep ESP-Brookesia 0.5.0 with LVGL 9.2.2 and use 2000000 baud for the console.
