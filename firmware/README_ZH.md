@@ -2,27 +2,27 @@
 
 [English](README.md) | [简体中文](README_ZH.md)
 
-本目录保存 ESP32-S3-LCD-4 系列已完成实物验证的出厂恢复镜像。每个文件都是从 `0x0` 地址烧录的单个合并 BIN。
+以下实测合并镜像用于恢复出厂演示，烧录起始地址为 `0x0`。请先核对板上型号，再选择对应文件。
 
 | 文件 | 用途 |
 | --- | --- |
-| [ESP32-S3-LCD-4_FactoryOnly_20251218.bin](ESP32-S3-LCD-4_FactoryOnly_20251218.bin) | 不带触摸的 ESP32-S3-LCD-4 出厂恢复固件，日期为 2025-12-18。 |
-| [ESP32-S3-Touch-LCD-4_FactoryOnly_20251122.bin](ESP32-S3-Touch-LCD-4_FactoryOnly_20251122.bin) | 带触摸的 ESP32-S3-Touch-LCD-4 出厂恢复固件，日期为 2025-11-22。 |
+| [ESP32-S3-LCD-4_FactoryOnly_20251218.bin](ESP32-S3-LCD-4_FactoryOnly_20251218.bin) | 无触摸版 |
+| [ESP32-S3-Touch-LCD-4_FactoryOnly_20251122.bin](ESP32-S3-Touch-LCD-4_FactoryOnly_20251122.bin) | GT911 触摸版 |
 
-烧录前：
+擦除 Flash 会清空用户数据，请先备份。运行 `python -m pip install esptool` 安装工具，在本目录将 `<PORT>` 替换成实际串口，只执行对应型号的一组命令。
 
-- 确认开发板型号和硬件版本。ESP32-S3-LCD-4 只能使用不带触摸的镜像，ESP32-S3-Touch-LCD-4 只能使用带触摸的镜像。
-- 备份必须保留的设备专用数据，然后整片擦除目标设备。
-- 使用 `python -m pip install esptool` 安装 esptool，并将对应镜像从 `0x0` 地址烧录：
+## ESP32-S3-LCD-4
 
-  ```bash
-  esptool.py --chip esp32s3 --port <PORT> erase_flash
-  esptool.py --chip esp32s3 --port <PORT> write_flash 0x0 <FactoryOnly-image>.bin
-  ```
+```bash
+esptool --chip esp32s3 --port <PORT> erase-flash
+esptool --chip esp32s3 --port <PORT> write-flash 0x0 ESP32-S3-LCD-4_FactoryOnly_20251218.bin
+```
 
-SHA-256：
+## ESP32-S3-Touch-LCD-4
 
-- `ESP32-S3-LCD-4_FactoryOnly_20251218.bin`：`7AF2CA6B44D970C65DABEF06E05659596EED9156873526893B0617CF0796BA76`
-- `ESP32-S3-Touch-LCD-4_FactoryOnly_20251122.bin`：`5DB7EE79F1063465D8114CEA3A4675C8C87BDF303C2A3EDAF6A55414C8634706`
+```bash
+esptool --chip esp32s3 --port <PORT> erase-flash
+esptool --chip esp32s3 --port <PORT> write-flash 0x0 ESP32-S3-Touch-LCD-4_FactoryOnly_20251122.bin
+```
 
-出厂固件源码暂未包含在本仓库中。源码示例固件通过 CI 工作流单独发布。
+可对照[校验清单](artifacts.json)核实文件大小和 SHA-256。出厂固件源码暂未包含在本仓库中。

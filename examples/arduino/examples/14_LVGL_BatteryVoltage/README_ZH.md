@@ -8,7 +8,7 @@
 
 ## 硬件需求
 
-ESP32-S3-Touch-LCD-4 或 ESP32-S3-LCD-4和一块配套电池。
+ESP32-S3-Touch-LCD-4 或 ESP32-S3-LCD-4 和一块配套电池。
 
 ## 怎么运行
 

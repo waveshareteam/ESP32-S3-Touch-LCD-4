@@ -8,7 +8,7 @@
 
 ## 硬件需求
 
-ESP32-S3-Touch-LCD-4 或 ESP32-S3-LCD-4和一张 microSD 卡。
+ESP32-S3-Touch-LCD-4 或 ESP32-S3-LCD-4 和一张 microSD 卡。
 
 ## 怎么运行
 
