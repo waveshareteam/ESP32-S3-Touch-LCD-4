@@ -1,8 +1,8 @@
 # 硬件参考
 
-[English](HARDWARE_REFERENCE.md)
+[English](README.md)
 
-本文汇总 [`hardware/schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf`](<schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf>) 中的 ESP32-S3-Touch-LCD-4 V4.0 硬件信息。涉及电气连接时，请以 PDF 和实际板卡版本为准。
+本文汇总 [`ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf`](ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf) 中的 ESP32-S3-Touch-LCD-4 V4.0 硬件信息。涉及电气连接时，请以 PDF 和实际板卡版本为准。
 
 ## 板卡版本
 
@@ -57,6 +57,5 @@
 
 ## 文件
 
-- 原理图：[`hardware/schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf`](<schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf>)
-- 工厂/恢复镜像：[`firmware/`](../firmware/)
-- 托管组件策略：[`docs/components_CN.md`](../docs/components_CN.md)
+- 原理图：[`ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf`](ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf)
+- 工厂/恢复镜像：[`firmware/`](../../firmware/)

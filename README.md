@@ -3,17 +3,17 @@
   <p><strong>ESP32-S3 4-inch 480 x 480 RGB LCD development board family, with and without GT911 capacitive touch</strong></p>
   <p>
     <a href="https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml"><img alt="Build Examples" src="https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml/badge.svg"></a>
-    <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/waveshareteam/ESP32-S3-Touch-LCD-4"></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/waveshareteam/ESP32-S3-Touch-LCD-4"></a>
   </p>
   <p>
-    <a href="README_CN.md">中文</a> ·
+    <a href="README_ZH.md">中文</a> ·
     <a href="https://www.waveshare.com/product/esp32-s3-touch-lcd-4.htm">🌐 Product Page</a> ·
     <a href="https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-4">📚 Documentation</a> ·
     <a href="https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml">📦 CI Firmware</a> ·
     <a href="examples/esp-idf/">🧩 ESP-IDF Examples</a> ·
     <a href="examples/arduino/">🔧 Arduino Examples</a>
   </p>
-  <img src="assets/ESP32-S3-LCD-4-family.jpg" alt="Waveshare ESP32-S3-LCD-4 and ESP32-S3-Touch-LCD-4 product family" width="500">
+  <img src="docs/images/ESP32-S3-LCD-4-family.jpg" alt="Waveshare ESP32-S3-LCD-4 and ESP32-S3-Touch-LCD-4 product family" width="500">
 </div>
 
 ---
@@ -49,7 +49,7 @@ touch panel.
 | Storage | microSD card slot using 1-bit SDMMC |
 | Power | USB Type-C, external DC and battery inputs, charging, and battery-voltage sensing |
 | Board support | Managed BSP: [`waveshare/esp32_s3_touch_lcd_4`](https://components.espressif.com/components/waveshare/esp32_s3_touch_lcd_4) |
-| Hardware files | [V4.0 hardware reference](hardware/HARDWARE_REFERENCE.md) and [schematic](hardware/schematics/) |
+| Hardware files | [V4.0 hardware reference](hardware/schematic/README.md) and [schematic](hardware/schematic/) |
 
 > [!IMPORTANT]
 > The bundled schematic covers ESP32-S3-Touch-LCD-4 V4.0. Use it together
@@ -114,7 +114,7 @@ arduino-cli core install esp32:esp32@3.3.11
 arduino-cli compile \
   --fqbn "esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB" \
   --libraries examples/arduino/libraries \
-  examples/arduino/01_HelloWorld
+  examples/arduino/examples/01_HelloWorld
 ```
 
 ## 🧪 Examples
@@ -138,19 +138,19 @@ arduino-cli compile \
 
 | Example | Focus | Board use |
 | --- | --- | --- |
-| [01_HelloWorld](examples/arduino/01_HelloWorld/) | Arduino GFX display bring-up | Both |
-| [02_AsciiTable](examples/arduino/02_AsciiTable/) | GFX text and ASCII character rendering | Both |
-| [03_Drawing_points](examples/arduino/03_Drawing_points/) | GT911 touch drawing board | Touch for interaction |
-| [05_GFX_PCF85063_simpleTime](examples/arduino/05_GFX_PCF85063_simpleTime/) | PCF85063 RTC with GFX output | Both |
-| [06_GFX_ESPWiFiAnalyzer](examples/arduino/06_GFX_ESPWiFiAnalyzer/) | Wi-Fi scanning and channel visualization | Both |
-| [07_GFX_Clock](examples/arduino/07_GFX_Clock/) | Graphical clock rendering | Both |
-| [08_LVGL_PCF85063_simpleTime](examples/arduino/08_LVGL_PCF85063_simpleTime/) | PCF85063 RTC with an LVGL interface | Both |
-| [09_LVGL_Widgets](examples/arduino/09_LVGL_Widgets/) | LVGL widget demonstration | Both; touch optional |
-| [10_LVGL_SD](examples/arduino/10_LVGL_SD/) | microSD access with an LVGL interface | Both |
-| [11_TWAItransmit](examples/arduino/11_TWAItransmit/) | TWAI/CAN periodic frame transmission | Both |
-| [12_TWAIreceive](examples/arduino/12_TWAIreceive/) | TWAI/CAN receive and frame echo | Both |
-| [13_RS485](examples/arduino/13_RS485/) | RS485 communication | Both |
-| [14_LVGL_BatteryVoltage](examples/arduino/14_LVGL_BatteryVoltage/) | Battery-voltage monitor with LVGL | Both |
+| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/) | Arduino GFX display bring-up | Both |
+| [02_AsciiTable](examples/arduino/examples/02_AsciiTable/) | GFX text and ASCII character rendering | Both |
+| [03_Drawing_points](examples/arduino/examples/03_Drawing_points/) | GT911 touch drawing board | Touch for interaction |
+| [05_GFX_PCF85063_simpleTime](examples/arduino/examples/05_GFX_PCF85063_simpleTime/) | PCF85063 RTC with GFX output | Both |
+| [06_GFX_ESPWiFiAnalyzer](examples/arduino/examples/06_GFX_ESPWiFiAnalyzer/) | Wi-Fi scanning and channel visualization | Both |
+| [07_GFX_Clock](examples/arduino/examples/07_GFX_Clock/) | Graphical clock rendering | Both |
+| [08_LVGL_PCF85063_simpleTime](examples/arduino/examples/08_LVGL_PCF85063_simpleTime/) | PCF85063 RTC with an LVGL interface | Both |
+| [09_LVGL_Widgets](examples/arduino/examples/09_LVGL_Widgets/) | LVGL widget demonstration | Both; touch optional |
+| [10_LVGL_SD](examples/arduino/examples/10_LVGL_SD/) | microSD access with an LVGL interface | Both |
+| [11_TWAItransmit](examples/arduino/examples/11_TWAItransmit/) | TWAI/CAN periodic frame transmission | Both |
+| [12_TWAIreceive](examples/arduino/examples/12_TWAIreceive/) | TWAI/CAN receive and frame echo | Both |
+| [13_RS485](examples/arduino/examples/13_RS485/) | RS485 communication | Both |
+| [14_LVGL_BatteryVoltage](examples/arduino/examples/14_LVGL_BatteryVoltage/) | Battery-voltage monitor with LVGL | Both |
 
 Bundled Arduino libraries live under
 [`examples/arduino/libraries/`](examples/arduino/libraries/). Their upstream
@@ -202,7 +202,7 @@ source of truth.
 ## 📚 Documentation
 
 - [Product Documentation](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-4)
-- [Hardware Reference](hardware/HARDWARE_REFERENCE.md)
+- [Hardware Reference](hardware/schematic/README.md)
 - [Examples Guide](examples/README.md)
 - [Repository Structure](docs/repository-structure.md)
 - [Continuous Integration](docs/CI.md)
@@ -225,4 +225,4 @@ expected behavior, actual behavior, and relevant serial logs.
 ## 📄 License
 
 This repository is licensed under Apache License 2.0. See
-[LICENSE.txt](LICENSE.txt).
+[LICENSE](LICENSE).

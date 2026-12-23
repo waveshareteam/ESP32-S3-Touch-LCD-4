@@ -3,7 +3,7 @@
   <p><strong>ESP32-S3 4 英寸 480 x 480 RGB LCD 开发板系列，提供带/不带 GT911 电容触摸版本</strong></p>
   <p>
     <a href="https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml"><img alt="构建示例" src="https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml/badge.svg"></a>
-    <a href="LICENSE.txt"><img alt="许可证" src="https://img.shields.io/github/license/waveshareteam/ESP32-S3-Touch-LCD-4"></a>
+    <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/waveshareteam/ESP32-S3-Touch-LCD-4"></a>
   </p>
   <p>
     <a href="README.md">English</a> ·
@@ -13,7 +13,7 @@
     <a href="examples/esp-idf/">🧩 ESP-IDF 示例</a> ·
     <a href="examples/arduino/">🔧 Arduino 示例</a>
   </p>
-  <img src="assets/ESP32-S3-LCD-4-family.jpg" alt="Waveshare ESP32-S3-LCD-4 与 ESP32-S3-Touch-LCD-4 产品系列" width="500">
+  <img src="docs/images/ESP32-S3-LCD-4-family.jpg" alt="Waveshare ESP32-S3-LCD-4 与 ESP32-S3-Touch-LCD-4 产品系列" width="500">
 </div>
 
 ---
@@ -48,7 +48,7 @@ Touch 版本另外配备 GT911 电容触摸屏。
 | 存储接口 | microSD 卡槽，使用 1-bit SDMMC |
 | 电源 | USB Type-C、外部直流与电池输入、充电和电池电压检测 |
 | 板级支持 | 托管 BSP：[`waveshare/esp32_s3_touch_lcd_4`](https://components.espressif.com/components/waveshare/esp32_s3_touch_lcd_4) |
-| 硬件文件 | [V4.0 硬件参考](hardware/HARDWARE_REFERENCE_CN.md)和[原理图](hardware/schematics/) |
+| 硬件文件 | [V4.0 硬件参考](hardware/schematic/README_ZH.md)和[原理图](hardware/schematic/) |
 
 > [!IMPORTANT]
 > 仓库内原理图覆盖 ESP32-S3-Touch-LCD-4 V4.0。涉及电气连接时，请同时以原理图和
@@ -109,7 +109,7 @@ arduino-cli core install esp32:esp32@3.3.11
 arduino-cli compile \
   --fqbn "esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB" \
   --libraries examples/arduino/libraries \
-  examples/arduino/01_HelloWorld
+  examples/arduino/examples/01_HelloWorld
 ```
 
 ## 🧪 示例
@@ -133,19 +133,19 @@ arduino-cli compile \
 
 | 示例 | 功能 | 适用板卡 |
 | --- | --- | --- |
-| [01_HelloWorld](examples/arduino/01_HelloWorld/) | Arduino GFX 显示初始化 | 两款 |
-| [02_AsciiTable](examples/arduino/02_AsciiTable/) | GFX 文本和 ASCII 字符渲染 | 两款 |
-| [03_Drawing_points](examples/arduino/03_Drawing_points/) | GT911 触摸画板 | 交互需要触摸版 |
-| [05_GFX_PCF85063_simpleTime](examples/arduino/05_GFX_PCF85063_simpleTime/) | PCF85063 RTC 与 GFX 显示 | 两款 |
-| [06_GFX_ESPWiFiAnalyzer](examples/arduino/06_GFX_ESPWiFiAnalyzer/) | Wi-Fi 扫描和信道可视化 | 两款 |
-| [07_GFX_Clock](examples/arduino/07_GFX_Clock/) | 图形时钟渲染 | 两款 |
-| [08_LVGL_PCF85063_simpleTime](examples/arduino/08_LVGL_PCF85063_simpleTime/) | PCF85063 RTC 与 LVGL 界面 | 两款 |
-| [09_LVGL_Widgets](examples/arduino/09_LVGL_Widgets/) | LVGL widgets 演示 | 两款；触摸可选 |
-| [10_LVGL_SD](examples/arduino/10_LVGL_SD/) | microSD 访问和 LVGL 界面 | 两款 |
-| [11_TWAItransmit](examples/arduino/11_TWAItransmit/) | TWAI/CAN 周期发送测试帧 | 两款 |
-| [12_TWAIreceive](examples/arduino/12_TWAIreceive/) | TWAI/CAN 接收和帧回传 | 两款 |
-| [13_RS485](examples/arduino/13_RS485/) | RS485 通信 | 两款 |
-| [14_LVGL_BatteryVoltage](examples/arduino/14_LVGL_BatteryVoltage/) | 使用 LVGL 显示电池电压 | 两款 |
+| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/) | Arduino GFX 显示初始化 | 两款 |
+| [02_AsciiTable](examples/arduino/examples/02_AsciiTable/) | GFX 文本和 ASCII 字符渲染 | 两款 |
+| [03_Drawing_points](examples/arduino/examples/03_Drawing_points/) | GT911 触摸画板 | 交互需要触摸版 |
+| [05_GFX_PCF85063_simpleTime](examples/arduino/examples/05_GFX_PCF85063_simpleTime/) | PCF85063 RTC 与 GFX 显示 | 两款 |
+| [06_GFX_ESPWiFiAnalyzer](examples/arduino/examples/06_GFX_ESPWiFiAnalyzer/) | Wi-Fi 扫描和信道可视化 | 两款 |
+| [07_GFX_Clock](examples/arduino/examples/07_GFX_Clock/) | 图形时钟渲染 | 两款 |
+| [08_LVGL_PCF85063_simpleTime](examples/arduino/examples/08_LVGL_PCF85063_simpleTime/) | PCF85063 RTC 与 LVGL 界面 | 两款 |
+| [09_LVGL_Widgets](examples/arduino/examples/09_LVGL_Widgets/) | LVGL widgets 演示 | 两款；触摸可选 |
+| [10_LVGL_SD](examples/arduino/examples/10_LVGL_SD/) | microSD 访问和 LVGL 界面 | 两款 |
+| [11_TWAItransmit](examples/arduino/examples/11_TWAItransmit/) | TWAI/CAN 周期发送测试帧 | 两款 |
+| [12_TWAIreceive](examples/arduino/examples/12_TWAIreceive/) | TWAI/CAN 接收和帧回传 | 两款 |
+| [13_RS485](examples/arduino/examples/13_RS485/) | RS485 通信 | 两款 |
+| [14_LVGL_BatteryVoltage](examples/arduino/examples/14_LVGL_BatteryVoltage/) | 使用 LVGL 显示电池电压 | 两款 |
 
 随附 Arduino 库位于
 [`examples/arduino/libraries/`](examples/arduino/libraries/)。库自身的上游示例不会
@@ -192,7 +192,7 @@ arduino-cli compile \
 ## 📚 文档
 
 - [产品文档](https://www.waveshare.net/wiki/ESP32-S3-Touch-LCD-4)
-- [硬件参考](hardware/HARDWARE_REFERENCE_CN.md)
+- [硬件参考](hardware/schematic/README_ZH.md)
 - [示例指南](examples/README_CN.md)
 - [仓库结构](docs/repository-structure_CN.md)
 - [持续集成](docs/CI_CN.md)
@@ -213,4 +213,4 @@ arduino-cli compile \
 
 ## 📄 许可证
 
-本仓库基于 Apache License 2.0 许可。详情见 [LICENSE.txt](LICENSE.txt)。
+本仓库基于 Apache License 2.0 许可。详情见 [LICENSE](LICENSE)。

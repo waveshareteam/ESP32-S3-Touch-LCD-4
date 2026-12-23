@@ -1,8 +1,8 @@
 # Hardware Reference
 
-[中文](HARDWARE_REFERENCE_CN.md)
+[中文](README_ZH.md)
 
-This note summarizes the ESP32-S3-Touch-LCD-4 V4.0 schematic stored at [`hardware/schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf`](<schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf>). Use the PDF and the physical board revision as the source of truth for electrical work.
+This note summarizes the ESP32-S3-Touch-LCD-4 V4.0 schematic stored at [`ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf`](ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf). Use the PDF and the physical board revision as the source of truth for electrical work.
 
 ## Board Variants
 
@@ -57,6 +57,5 @@ Before changing board-facing code or documentation:
 
 ## Files
 
-- Schematic: [`hardware/schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf`](<schematics/ESP32-S3-Touch-LCD-4 V4.0.pdf>)
-- Factory/recovery image: [`firmware/`](../firmware/)
-- Managed component strategy: [`docs/components.md`](../docs/components.md)
+- Schematic: [`ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf`](ESP32-S3-Touch-LCD-4-Schematic-V4.0.pdf)
+- Factory/recovery image: [`firmware/`](../../firmware/)
