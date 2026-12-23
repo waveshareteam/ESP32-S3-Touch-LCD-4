@@ -18,13 +18,13 @@ The Markdown contract defines this homepage as a multi-product hub: the localize
 
 Matrix configured at the time of this update:
 
-- ESP-IDF `v5.5.5` and `v6.0.2`, target `esp32s3`.
+- ESP-IDF `v6.1.1`, target `esp32s3`.
 - Arduino-ESP32 core `3.3.11`, FQBN `esp32:esp32:esp32s3` with 16 MB Flash, OPI PSRAM, USB CDC on boot, and `app3M_fat9M_16MB` partitioning.
 - Bundled Arduino libraries from `examples/arduino/libraries`.
 
 The workflow and discovery script together are the source of truth for version pins. Update this snapshot whenever that current CI configuration changes.
 
-The largest matrix is 33 builds (10 ESP-IDF examples × 2 versions plus 13 Arduino sketches). Each successful matrix build uploads a flashable firmware artifact. Download the artifact zip from the workflow run, extract it, then run `flash.sh` or `flash.bat` with the board serial port.
+The largest matrix is 23 builds (10 ESP-IDF examples × 1 version plus 13 Arduino sketches). Each successful matrix build uploads a flashable firmware artifact. Download the artifact zip from the workflow run, extract it, then run `flash.sh` or `flash.bat` with the board serial port.
 
 The lightweight repository-tools workflow also verifies the immutable checked-in firmware manifest with `python3 scripts/verify_firmware_artifacts.py --repo . --manifest firmware/artifacts.json --index`. That verification is read-only and remains separate from example matrices. A binary-only factory-firmware change requires release review and does not select example builds. Changes to the manifest, verifier, discovery/routing policy, or repository-tools workflow are global CI inputs and intentionally select the complete example matrix.
 

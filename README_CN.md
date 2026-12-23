@@ -155,12 +155,11 @@ arduino-cli compile \
 
 | 开发框架 | 版本 | 第一方固件构建数 |
 | --- | --- | ---: |
-| ESP-IDF | `v5.5.5` | 10 |
-| ESP-IDF | `v6.0.2` | 10 |
+| ESP-IDF | `v6.1.1` | 10 |
 | Arduino-ESP32 | `3.3.11` | 13 |
 
 [Build Examples 工作流](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml)
-始终显示轻量 route 与 aggregate `ci-status` 状态，并按需运行最多 33 个固件构建任务。
+始终显示轻量 route 与 aggregate `ci-status` 状态，并按需运行最多 23 个固件构建任务。
 每个成功构建都会打包为可直接烧录的 artifact。
 [Test Repository Tools 工作流](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/repository-tools.yml)
 负责验证示例发现、选择器和发布工具。

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 
-DEFAULT_IDF_VERSIONS = "v5.5.5,v6.0.2"
+DEFAULT_IDF_VERSIONS = "v6.1.1"
 DEFAULT_ARDUINO_CORE = "3.3.11"
 
 COMMON_GLOBAL_SELECTORS = frozenset(

@@ -18,13 +18,13 @@ Markdown 契约将首页定义为多产品 hub：本地化页头使用中性的�
 
 本文更新时配置的 CI 矩阵：
 
-- ESP-IDF `v5.5.5` 和 `v6.0.2`，目标芯片 `esp32s3`。
+- ESP-IDF `v6.1.1`，目标芯片 `esp32s3`。
 - Arduino-ESP32 core `3.3.11`，FQBN 为 `esp32:esp32:esp32s3`，并启用 16 MB Flash、OPI PSRAM、USB CDC on boot 和 `app3M_fat9M_16MB` 分区。
 - 使用 `examples/arduino/libraries` 中的随附 Arduino 库。
 
 版本固定值以工作流与示例发现脚本共同为准；当前 CI 配置更新时，请同步更新这里的快照。
 
-完整矩阵最多 33 个构建（10 个 ESP-IDF 示例 × 2 个版本，加 13 个 Arduino sketches）。每个成功构建都会上传可烧录 firmware artifact。下载 workflow run 中的 artifact zip，解压后使用板卡串口运行 `flash.sh` 或 `flash.bat`。
+完整矩阵最多 23 个构建（10 个 ESP-IDF 示例 × 1 个版本，加 13 个 Arduino sketches）。每个成功构建都会上传可烧录 firmware artifact。下载 workflow run 中的 artifact zip，解压后使用板卡串口运行 `flash.sh` 或 `flash.bat`。
 
 轻量 repository-tools 工作流还会使用 `python3 scripts/verify_firmware_artifacts.py --repo . --manifest firmware/artifacts.json --index` 校验不可变的已检入固件 manifest。该校验为只读，且与示例矩阵分离。仅变更工厂固件二进制文件时需要发布审查，但不会选择示例构建；变更 manifest、校验器、发现/路由策略或 repository-tools 工作流属于全局 CI 输入，会有意选择完整示例矩阵。
 

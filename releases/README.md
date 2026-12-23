@@ -15,12 +15,12 @@ The generated artifacts target the shared ESP32-S3-Touch-LCD-4 / ESP32-S3-LCD-4 
 Build an example first, then package the generated build directory:
 
 ```bash
-idf.py -C examples/esp-idf/06_lvgl_demo_v8 -B build/06_lvgl_demo_v8-v6.0.2 set-target esp32s3 build
+idf.py -C examples/esp-idf/06_lvgl_demo_v8 -B build/06_lvgl_demo_v8-v6.1.1 set-target esp32s3 build
 python3 releases/package_firmware.py \
   --framework esp-idf \
   --project examples/esp-idf/06_lvgl_demo_v8 \
-  --build-dir build/06_lvgl_demo_v8-v6.0.2 \
-  --framework-version v6.0.2 \
+  --build-dir build/06_lvgl_demo_v8-v6.1.1 \
+  --framework-version v6.1.1 \
   --target esp32s3
 ```
 
@@ -64,8 +64,8 @@ If `--run-id` is omitted, the script finds the latest successful `examples.yml` 
 python3 releases/download_artifacts.py --clean
 ```
 
-The extracted firmware is written to `releases/downloads/run-<run-id>/`. Each artifact gets its own folder, for example `firmware-esp-idf-06_lvgl_demo_v8-v6.0.2/`, with `flash.sh`, `flash.bat`, `manifest.json`, and `bin/` ready for flashing. The sibling `artifacts.json` summary stores each artifact path relative to that run directory so it remains portable.
+The extracted firmware is written to `releases/downloads/run-<run-id>/`. Each artifact gets its own folder, for example `firmware-esp-idf-06_lvgl_demo_v8-v6.1.1/`, with `flash.sh`, `flash.bat`, `manifest.json`, and `bin/` ready for flashing. The sibling `artifacts.json` summary stores each artifact path relative to that run directory so it remains portable.
 
-Use `--artifact <name>` to download one firmware package, or `--pattern "firmware-esp-idf-*v6.0.2"` to filter by glob pattern.
+Use `--artifact <name>` to download one firmware package, or `--pattern "firmware-esp-idf-*v6.1.1"` to filter by glob pattern.
 
 For interactive use, authenticate with `gh auth login`; the downloader reuses that session. For automation, set `GH_TOKEN` or `GITHUB_TOKEN` only for the current command or session. Do not place repository tokens in shell startup files.

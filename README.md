@@ -160,13 +160,12 @@ library examples are intentionally excluded from the product CI matrix.
 
 | Surface | Version | First-party firmware builds |
 | --- | --- | ---: |
-| ESP-IDF | `v5.5.5` | 10 |
-| ESP-IDF | `v6.0.2` | 10 |
+| ESP-IDF | `v6.1.1` | 10 |
 | Arduino-ESP32 | `3.3.11` | 13 |
 
 The
 [Build Examples workflow](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/examples.yml)
-runs a change classifier and stable `ci-status` check, with at most 33 firmware build jobs for the full matrix. Markdown-only changes skip builds; direct source changes select only their owning example, while shared or unknown source inputs conservatively expand coverage. Every successful build is packaged as a flashable artifact.
+runs a change classifier and stable `ci-status` check, with at most 23 firmware build jobs for the full matrix. Markdown-only changes skip builds; direct source changes select only their owning example, while shared or unknown source inputs conservatively expand coverage. Every successful build is packaged as a flashable artifact.
 The companion
 [Test Repository Tools workflow](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4/actions/workflows/repository-tools.yml)
 checks example discovery, selectors, and release tooling.

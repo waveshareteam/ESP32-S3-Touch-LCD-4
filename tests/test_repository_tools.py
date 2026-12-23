@@ -115,7 +115,7 @@ class DiscoveryTests(unittest.TestCase):
             "arduino", "examples/arduino/Clock/Clock.ino"
         )
 
-        self.assertEqual(len(idf_matrix), 2)
+        self.assertEqual(len(idf_matrix), 1)
         self.assertEqual({entry["name"] for entry in idf_matrix}, {"Alpha"})
         self.assertEqual(len(arduino_matrix), 1)
         self.assertEqual(arduino_matrix[0]["name"], "Clock")
@@ -123,14 +123,14 @@ class DiscoveryTests(unittest.TestCase):
     def test_common_global_paths_select_both_full_matrices(self) -> None:
         for selector in discover.COMMON_GLOBAL_SELECTORS:
             with self.subTest(selector=selector):
-                self.assertEqual(len(self.matrix("esp-idf", selector)), 4)
+                self.assertEqual(len(self.matrix("esp-idf", selector)), 2)
                 self.assertEqual(len(self.matrix("arduino", selector)), 2)
 
     def test_surface_global_paths_select_only_the_affected_surface(self) -> None:
         config_path = "config/sdkconfig.defaults"
         library_path = "examples/arduino/libraries/Bundled/src/Bundled.cpp"
 
-        self.assertEqual(len(self.matrix("esp-idf", config_path)), 4)
+        self.assertEqual(len(self.matrix("esp-idf", config_path)), 2)
         self.assertEqual(self.matrix("arduino", config_path), [])
         self.assertEqual(self.matrix("esp-idf", library_path), [])
         self.assertEqual(len(self.matrix("arduino", library_path)), 2)
@@ -142,7 +142,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(self.matrix("arduino", selector), [])
 
     def test_framework_defaults_match_supported_ci_versions(self) -> None:
-        self.assertEqual(discover.DEFAULT_IDF_VERSIONS, "v5.5.5,v6.0.2")
+        self.assertEqual(discover.DEFAULT_IDF_VERSIONS, "v6.1.1")
         self.assertEqual(discover.DEFAULT_ARDUINO_CORE, "3.3.11")
 
     def test_documented_full_matrix_counts_match_real_discovery(self) -> None:
@@ -151,7 +151,7 @@ class DiscoveryTests(unittest.TestCase):
         idf_builds = len(idf_projects) * len(discover.DEFAULT_IDF_VERSIONS.split(","))
         total_builds = idf_builds + len(arduino_sketches)
 
-        self.assertEqual((len(idf_projects), idf_builds, len(arduino_sketches), total_builds), (10, 20, 13, 33))
+        self.assertEqual((len(idf_projects), idf_builds, len(arduino_sketches), total_builds), (10, 10, 13, 23))
         self.assertEqual(
             [entry["name"] for entry in arduino_sketches],
             [
@@ -165,8 +165,8 @@ class DiscoveryTests(unittest.TestCase):
         for relative_path, expected in (
             ("README.md", f"with at most {total_builds} firmware build jobs"),
             ("README_CN.md", f"最多 {total_builds} 个固件构建任务"),
-            ("docs/CI.md", f"largest matrix is {total_builds} builds ({len(idf_projects)} ESP-IDF examples × 2 versions plus {len(arduino_sketches)} Arduino sketches)"),
-            ("docs/CI_CN.md", f"完整矩阵最多 {total_builds} 个构建（{len(idf_projects)} 个 ESP-IDF 示例 × 2 个版本，加 {len(arduino_sketches)} 个 Arduino sketches）"),
+            ("docs/CI.md", f"largest matrix is {total_builds} builds ({len(idf_projects)} ESP-IDF examples × 1 version plus {len(arduino_sketches)} Arduino sketches)"),
+            ("docs/CI_CN.md", f"完整矩阵最多 {total_builds} 个构建（{len(idf_projects)} 个 ESP-IDF 示例 × 1 个版本，加 {len(arduino_sketches)} 个 Arduino sketches）"),
         ):
             with self.subTest(path=relative_path):
                 self.assertIn(expected, (REPO_ROOT / relative_path).read_text(encoding="utf-8"))
@@ -306,13 +306,13 @@ class RoutingTests(unittest.TestCase):
     def test_direct_sources_select_only_the_owning_entry(self) -> None:
         idf = self.outputs("M\texamples/esp-idf/Alpha/main/main.c\n")
         arduino = self.outputs("M\texamples/arduino/Clock/Clock.ino\n")
-        self.assertEqual(self.counts(idf), (2, 0))
+        self.assertEqual(self.counts(idf), (1, 0))
         self.assertEqual(self.counts(arduino), (0, 1))
 
     def test_cmake_and_text_inputs_are_not_documents(self) -> None:
         cmake = self.outputs("M\texamples/esp-idf/Alpha/CMakeLists.txt\n")
         text = self.outputs("M\texamples/arduino/Clock/notes.txt\n")
-        self.assertEqual(self.counts(cmake), (2, 0))
+        self.assertEqual(self.counts(cmake), (1, 0))
         self.assertEqual(self.counts(text), (0, 1))
 
     def test_governance_inputs_skip_product_builds(self) -> None:
@@ -338,7 +338,7 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(family_asset["docs_only"], "true")
 
         unclassified = self.outputs("M\treleases/delivery.zip\n")
-        self.assertEqual(self.counts(unclassified), (4, 2))
+        self.assertEqual(self.counts(unclassified), (2, 2))
         self.assertEqual(unclassified["release_review_required"], "false")
         self.assertIn("unknown paths", unclassified["route_summary"])
 
@@ -368,14 +368,14 @@ class RoutingTests(unittest.TestCase):
         owned_archive = self.outputs(
             "M\texamples/esp-idf/Alpha/main/runtime-assets.zip\n"
         )
-        self.assertEqual(self.counts(owned_archive), (2, 0))
+        self.assertEqual(self.counts(owned_archive), (1, 0))
         self.assertEqual(owned_archive["release_review_required"], "false")
 
     def test_shared_global_unknown_and_firmware_paths_are_safe(self) -> None:
-        self.assertEqual(self.counts(self.outputs("M\tconfig/sdkconfig.defaults\n")), (4, 0))
+        self.assertEqual(self.counts(self.outputs("M\tconfig/sdkconfig.defaults\n")), (2, 0))
         self.assertEqual(self.counts(self.outputs("M\texamples/arduino/libraries/B/src/B.cpp\n")), (0, 2))
         workflow = self.outputs("M\t.github/workflows/examples.yml\n")
-        self.assertEqual(self.counts(workflow), (4, 2))
+        self.assertEqual(self.counts(workflow), (2, 2))
         self.assertNotIn("unknown paths", workflow["route_summary"])
         for path in (
             ".github/workflows/repository-tools.yml",
@@ -383,12 +383,12 @@ class RoutingTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 output = self.outputs(f"M\t{path}\n")
-                self.assertEqual(self.counts(output), (4, 2))
+                self.assertEqual(self.counts(output), (2, 2))
                 self.assertNotIn("unknown paths", output["route_summary"])
                 self.assertEqual(output["firmware_touched"], "false")
                 self.assertEqual(output["release_review_required"], "false")
         manifest = self.outputs("M\tfirmware/artifacts.json\n")
-        self.assertEqual(self.counts(manifest), (4, 2))
+        self.assertEqual(self.counts(manifest), (2, 2))
         self.assertEqual(manifest["firmware_touched"], "true")
         self.assertEqual(manifest["release_review_required"], "true")
         self.assertNotIn("unknown paths", manifest["route_summary"])
@@ -397,7 +397,7 @@ class RoutingTests(unittest.TestCase):
             ".github/workflows/examples.yml",
         )
         unknown = self.outputs("M\ttools/new-input.py\n")
-        self.assertEqual(self.counts(unknown), (4, 2))
+        self.assertEqual(self.counts(unknown), (2, 2))
         self.assertIn("unknown paths", unknown["route_summary"])
         for path in ("firmware/README.md", "firmware/app.c", "firmware/app.bin", "firmware/release.zip"):
             output = self.outputs(f"M\t{path}\n")
@@ -410,11 +410,11 @@ class RoutingTests(unittest.TestCase):
 
     def test_rename_and_delete_include_old_paths(self) -> None:
         output = self.outputs("R100\texamples/esp-idf/Alpha/main/a.c\texamples/esp-idf/Beta/main/b.c\nD\texamples/arduino/Blink/Blink.ino\n")
-        self.assertEqual(self.counts(output), (4, 1))
+        self.assertEqual(self.counts(output), (2, 1))
 
     def test_manual_selector_rejects_no_match(self) -> None:
         selected = self.outputs("", "Alpha")
-        self.assertEqual(self.counts(selected), (2, 0))
+        self.assertEqual(self.counts(selected), (1, 0))
         self.assertIn("ESP-IDF: examples/esp-idf/Alpha", selected["route_summary"])
         self.assertNotIn("all ESP-IDF", selected["route_summary"])
         with self.assertRaises(ValueError):
@@ -697,7 +697,7 @@ class ReleaseHelperTests(unittest.TestCase):
                 build_dir="build",
                 output_dir="dist",
                 name="demo",
-                framework_version="v6.0.2",
+                framework_version="v6.1.1",
                 target="esp32s3",
                 git_sha="abc123",
             )
