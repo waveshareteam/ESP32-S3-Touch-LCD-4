@@ -1,0 +1,2 @@
+apply:
+  - ../../../../common/ch32_bus.yaml

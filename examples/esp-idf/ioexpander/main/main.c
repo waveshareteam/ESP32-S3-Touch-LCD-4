@@ -2,24 +2,16 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "driver/gpio.h"
-#include "driver/i2c_master.h"
+#include "lcd4_expander.h"
 #include "esp_check.h"
 #include "esp_err.h"
 #include "esp_io_expander.h"
 #include "esp_log.h"
-#include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "custom_io_expander_ch32v003.h"
 
 static const char *TAG = "ch32_ioexpander";
-
-#define BOARD_I2C_SDA GPIO_NUM_15
-#define BOARD_I2C_SCL GPIO_NUM_7
-#define BOARD_I2C_NUM I2C_NUM_0
-
-#define CH32_I2C_ADDRESS CUSTOM_IO_EXPANDER_I2C_CH32V003_ADDRESS
 
 #define CH32_TP_RST_MASK  IO_EXPANDER_PIN_NUM_1
 #define CH32_LCD_RST_MASK IO_EXPANDER_PIN_NUM_3
@@ -34,101 +26,7 @@ static const char *TAG = "ch32_ioexpander";
 #define CH32_ADC_REF_VOLTAGE      3.3f
 #define BATTERY_DIVIDER_RATIO     3.0f
 
-static i2c_master_bus_handle_t s_i2c_bus;
 static esp_io_expander_handle_t s_ch32;
-
-static void board_i2c_recover(void)
-{
-    gpio_config_t io_conf = {
-        .pin_bit_mask = (1ULL << BOARD_I2C_SDA) | (1ULL << BOARD_I2C_SCL),
-        .mode = GPIO_MODE_INPUT,
-        .pull_up_en = GPIO_PULLUP_ENABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type = GPIO_INTR_DISABLE,
-    };
-    gpio_config(&io_conf);
-    esp_rom_delay_us(20);
-
-    gpio_set_direction(BOARD_I2C_SCL, GPIO_MODE_OUTPUT_OD);
-    gpio_set_pull_mode(BOARD_I2C_SCL, GPIO_PULLUP_ONLY);
-    gpio_set_level(BOARD_I2C_SCL, 1);
-    esp_rom_delay_us(10);
-
-    for (int i = 0; i < 9 && gpio_get_level(BOARD_I2C_SDA) == 0; ++i) {
-        gpio_set_level(BOARD_I2C_SCL, 0);
-        esp_rom_delay_us(10);
-        gpio_set_level(BOARD_I2C_SCL, 1);
-        esp_rom_delay_us(10);
-    }
-
-    gpio_set_direction(BOARD_I2C_SDA, GPIO_MODE_OUTPUT_OD);
-    gpio_set_pull_mode(BOARD_I2C_SDA, GPIO_PULLUP_ONLY);
-    gpio_set_level(BOARD_I2C_SDA, 0);
-    esp_rom_delay_us(10);
-    gpio_set_level(BOARD_I2C_SCL, 1);
-    esp_rom_delay_us(10);
-    gpio_set_level(BOARD_I2C_SDA, 1);
-    esp_rom_delay_us(10);
-
-    gpio_set_direction(BOARD_I2C_SDA, GPIO_MODE_INPUT);
-    gpio_set_direction(BOARD_I2C_SCL, GPIO_MODE_INPUT);
-    gpio_set_pull_mode(BOARD_I2C_SDA, GPIO_PULLUP_ONLY);
-    gpio_set_pull_mode(BOARD_I2C_SCL, GPIO_PULLUP_ONLY);
-    vTaskDelay(pdMS_TO_TICKS(20));
-}
-
-static esp_err_t board_i2c_init(void)
-{
-    if (s_i2c_bus) {
-        return ESP_OK;
-    }
-
-    board_i2c_recover();
-
-    const i2c_master_bus_config_t i2c_bus_conf = {
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .sda_io_num = BOARD_I2C_SDA,
-        .scl_io_num = BOARD_I2C_SCL,
-        .i2c_port = BOARD_I2C_NUM,
-    };
-
-    return i2c_new_master_bus(&i2c_bus_conf, &s_i2c_bus);
-}
-
-static esp_err_t ch32_init(void)
-{
-    ESP_RETURN_ON_ERROR(board_i2c_init(), TAG, "I2C bus init failed");
-
-    esp_err_t ret = ESP_FAIL;
-    for (int attempt = 0; attempt < 3; ++attempt) {
-        ret = custom_io_expander_new_i2c_ch32v003(s_i2c_bus, CH32_I2C_ADDRESS, &s_ch32);
-        if (ret == ESP_OK) {
-            break;
-        }
-        ESP_LOGW(TAG, "CH32 create failed on attempt %d: %s", attempt + 1, esp_err_to_name(ret));
-        vTaskDelay(pdMS_TO_TICKS(20 + attempt * 20));
-    }
-    ESP_RETURN_ON_ERROR(ret, TAG, "CH32V003 IO expander not found at 0x%02X", CH32_I2C_ADDRESS);
-
-    ESP_RETURN_ON_ERROR(esp_io_expander_set_dir(s_ch32, CH32_OUTPUT_MASK, IO_EXPANDER_OUTPUT),
-                        TAG, "Set CH32 output direction failed");
-    ESP_RETURN_ON_ERROR(esp_io_expander_set_dir(s_ch32, CH32_RTC_INT_MASK, IO_EXPANDER_INPUT),
-                        TAG, "Set CH32 RTC_INT direction failed");
-
-    ESP_LOGI(TAG, "Hold LCD and touch in reset, disable SYS_EN/BEE_EN");
-    ESP_RETURN_ON_ERROR(esp_io_expander_set_level(s_ch32, CH32_OUTPUT_MASK, 0),
-                        TAG, "Drive CH32 outputs low failed");
-    vTaskDelay(pdMS_TO_TICKS(200));
-
-    ESP_LOGI(TAG, "Enable SYS_EN, release LCD_RST and TP_RST");
-    ESP_RETURN_ON_ERROR(esp_io_expander_set_level(s_ch32, CH32_SYS_EN_MASK | CH32_LCD_RST_MASK | CH32_TP_RST_MASK, 1),
-                        TAG, "Release CH32 outputs failed");
-    ESP_RETURN_ON_ERROR(esp_io_expander_set_level(s_ch32, CH32_BEE_EN_MASK, 0),
-                        TAG, "Disable buzzer failed");
-    vTaskDelay(pdMS_TO_TICKS(200));
-
-    return ESP_OK;
-}
 
 static float battery_voltage_from_raw(uint16_t raw)
 {
@@ -230,7 +128,8 @@ static esp_err_t ch32_reset_lcd_and_touch(void)
 
 void app_main(void)
 {
-    ESP_ERROR_CHECK(ch32_init());
+    ESP_ERROR_CHECK(lcd4_expander_start());
+    s_ch32 = lcd4_expander_handle();
     ESP_ERROR_CHECK(ch32_print_status());
     ESP_ERROR_CHECK(ch32_beep_once(80));
     ESP_ERROR_CHECK(ch32_reset_lcd_and_touch());

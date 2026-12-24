@@ -13,14 +13,13 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "pcf85063a.h"
-#include "sdkconfig.h"
+#include "esp_board_device.h"
+#include "esp_board_periph.h"
+#include "dev_gpio_expander.h"
+#include "gen_board_device_custom.h"
 
 static const char *TAG = "RTC";
 
-#define RTC_I2C_PORT I2C_NUM_0
-#define CH32_RTC_INT_MASK IO_EXPANDER_PIN_NUM_7
-
-static i2c_master_bus_handle_t s_i2c_bus;
 static pcf85063a_dev_t s_rtc;
 static esp_io_expander_handle_t s_ch32;
 
@@ -46,36 +45,30 @@ static const pcf85063a_datetime_t s_set_alarm_time = {
 
 static char s_datetime_str[256];
 
-static void rtc_i2c_init(void)
+static void rtc_init(void)
 {
-    const i2c_master_bus_config_t bus_config = {
-        .i2c_port = RTC_I2C_PORT,
-        .sda_io_num = CONFIG_I2C_MASTER_SDA,
-        .scl_io_num = CONFIG_I2C_MASTER_SCL,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        .flags.enable_internal_pullup = 1,
-    };
+    dev_custom_rtc_pcf85063a_config_t *rtc;
+    ESP_ERROR_CHECK(esp_board_device_get_config("rtc_pcf85063a", (void **)&rtc));
+    // pcf85063a_init in driver 2.0.0 uses a fixed 400 kHz clock.
+    ESP_ERROR_CHECK(rtc->frequency == 400000 ? ESP_OK : ESP_ERR_NOT_SUPPORTED);
+    i2c_master_bus_handle_t bus;
+    ESP_ERROR_CHECK(esp_board_periph_ref_handle(rtc->peripheral_name, (void **)&bus));
+    ESP_ERROR_CHECK(pcf85063a_init(&s_rtc, bus, rtc->address));
 
-    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_config, &s_i2c_bus));
-}
-
-static void rtc_interrupt_path_init(void)
-{
-    ESP_ERROR_CHECK(custom_io_expander_new_i2c_ch32v003(
-        s_i2c_bus, CUSTOM_IO_EXPANDER_I2C_CH32V003_ADDRESS, &s_ch32));
-    ESP_ERROR_CHECK(esp_io_expander_set_dir(s_ch32, CH32_RTC_INT_MASK, IO_EXPANDER_INPUT));
+    // The RTC test only reads the interrupt. The full CH32 factory would
+    // power-cycle the panel and touch controller after setting up the RTC.
+    dev_io_expander_config_t *io;
+    ESP_ERROR_CHECK(esp_board_device_get_config("gpio_expander", (void **)&io));
+    ESP_ERROR_CHECK(io->i2c_addr_count && rtc->int_expander_pin >= 0 &&
+                    rtc->int_expander_pin < io->max_pins ? ESP_OK : ESP_ERR_INVALID_ARG);
+    ESP_ERROR_CHECK(custom_io_expander_new_i2c_ch32v003(bus, io->i2c_addr[0] >> 1, &s_ch32));
+    ESP_ERROR_CHECK(esp_io_expander_set_dir(s_ch32, 1U << rtc->int_expander_pin, IO_EXPANDER_INPUT));
 }
 
 void app_main(void)
 {
     pcf85063a_datetime_t now_time;
-
-    rtc_i2c_init();
-    ESP_ERROR_CHECK(pcf85063a_init(&s_rtc, s_i2c_bus, PCF85063A_ADDRESS));
-
-    // RTC_INT is routed through CH32V003 EXIO7, not directly to an ESP32-S3 GPIO.
-    rtc_interrupt_path_init();
+    rtc_init();
 
     ESP_ERROR_CHECK(pcf85063a_set_time_date(&s_rtc, s_set_time));
     ESP_ERROR_CHECK(pcf85063a_set_alarm(&s_rtc, s_set_alarm_time));

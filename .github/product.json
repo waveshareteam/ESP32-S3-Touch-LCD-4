@@ -5,6 +5,10 @@
   "tier": 0,
   "target": "esp32s3",
   "esp_idf": { "versions": ["v6.1.1"] },
+  "board_manager": { "board": "esp32_s3_touch_lcd_4" },
+  "overrides": {
+    "ci_routing": { "esp_idf_shared_patterns": ["examples/esp-idf/common/**"] }
+  },
   "arduino": {
     "core": "3.3.11",
     "fqbn": "esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB"

@@ -5,8 +5,8 @@ set(EXTRA_REQUIRES)
 list(APPEND EXTRA_REQUIRES nvs_flash)
 
 idf_component_register(
-    SRCS main.c ${LV_DEMOS_SOURCES}
-    INCLUDE_DIRS . ${LV_DEMO_DIR}
+    SRCS main.c "../../common/lcd4_lvgl.c" ${LV_DEMOS_SOURCES}
+    INCLUDE_DIRS . "../../common" ${LV_DEMO_DIR}
     REQUIRES ${EXTRA_REQUIRES})
 
 idf_component_get_property(LVGL_LIB lvgl__lvgl COMPONENT_LIB)

@@ -4,8 +4,7 @@
  * | Function     :   CAN driver code for CAN communication
  * | Info         :
  * |                 This header file contains definitions and function
- * |                 declarations for CAN communication using the CH422G chip
- * |                 and ESP-IDF TWAI driver.
+ * |                 declarations for CAN communication using the ESP-IDF TWAI driver.
  * ----------------
  * | This version :   V1.0
  * | Date         :   2024-11-28
@@ -19,9 +18,6 @@
 // Include necessary driver headers
 #include "driver/twai.h"   // TWAI (CAN) driver
 
-// Define the GPIO pins used for CAN communication
-#define TX_GPIO_NUM GPIO_NUM_6 // Transmit GPIO number for CAN
-#define RX_GPIO_NUM GPIO_NUM_0 // Receive GPIO number for CAN
 #define CAN_TAG "TWAI Master" // Log tag for the CAN example (for logging)
 
 // Define transmission and polling intervals in milliseconds

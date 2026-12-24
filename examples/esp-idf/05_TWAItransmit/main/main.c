@@ -16,13 +16,15 @@
 #include "freertos/task.h"      // FreeRTOS task management functions
 #include "can.h"                // Include CAN driver for CAN communication
 
+#include "lcd4_twai.h"
+
 // Main application entry point
 void app_main()
 {
     // TWAI configuration settings
     static const twai_timing_config_t t_config = TWAI_TIMING_CONFIG_500KBITS();                                                 // Set CAN bus speed to 500 kbps
     static const twai_filter_config_t f_config = TWAI_FILTER_CONFIG_ACCEPT_ALL();                                              // Accept all incoming CAN messages
-    static const twai_general_config_t g_config = TWAI_GENERAL_CONFIG_DEFAULT(TX_GPIO_NUM, RX_GPIO_NUM, TWAI_MODE_NORMAL); // General configuration, set TX/RX GPIOs and mode
+    const twai_general_config_t g_config = lcd4_twai_config();
 
     // Initialize the CAN communication interface
     can_init(t_config, f_config, g_config);  // Initialize CAN with specified configurations

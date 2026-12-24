@@ -1,4 +1,3 @@
-## IDF Component Manager Manifest File
 dependencies:
-  waveshare/custom_io_expander_ch32v003:
-    version: "2.0.0"
+  idf: ">=6.1.1"
+  waveshare/waveshare_boards: "0.4.1"

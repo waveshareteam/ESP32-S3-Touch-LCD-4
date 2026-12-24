@@ -1,0 +1,3 @@
+apply:
+  - ../../../../common/i2c0.yaml
+  - sdkconfig.defaults.board

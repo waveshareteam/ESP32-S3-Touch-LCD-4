@@ -1,0 +1,4 @@
+apply:
+  - ../../../../common/ch32_bus.yaml
+  - display.yaml
+  - sdkconfig.defaults.board

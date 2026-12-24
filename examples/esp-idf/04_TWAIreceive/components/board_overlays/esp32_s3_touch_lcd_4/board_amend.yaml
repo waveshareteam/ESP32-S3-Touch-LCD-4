@@ -1,0 +1,2 @@
+apply:
+  - sdkconfig.defaults.board
