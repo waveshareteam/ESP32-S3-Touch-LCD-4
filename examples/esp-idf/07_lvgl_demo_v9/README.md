@@ -4,7 +4,7 @@
 
 ## What It Does
 
-Recovers the shared I²C bus, starts the BSP display and runs the selected LVGL demo.
+Recovers the shared I²C bus, starts the managed RGB display and runs the selected LVGL demo.
 
 ## Hardware Required
 
@@ -12,10 +12,12 @@ ESP32-S3-Touch-LCD-4 with GT911 touch.
 
 ## How to Run
 
-For widgets, first run `idf.py -D IDF_TARGET=esp32s3 menuconfig` in ESP-IDF v6.1.1 and enable **LCD demo → Show interactive widgets instead of the benchmark**. For the default benchmark, run only the commands below.
+With ESP-IDF v6.1.1 active, run the commands below for the benchmark. For widgets, run `idf.py menuconfig` after board selection and enable **LCD demo → Show interactive widgets instead of the benchmark** before building.
 
 ```bash
-idf.py -D IDF_TARGET=esp32s3 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
 ## Expected Result
@@ -24,4 +26,4 @@ The benchmark cycles through rendering tests by default. In widgets mode you can
 
 ## Troubleshooting
 
-The BSP initializes GT911 during display startup. The LCD-only model requires a different input setup.
+Board Manager initializes GT911 during display startup. The LCD-only model requires a different input setup.

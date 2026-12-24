@@ -12,10 +12,12 @@ ESP32-S3-Touch-LCD-4 or ESP32-S3-LCD-4 and an RS485 peer set to 115200 baud, 8N1
 
 ## How to Run
 
-In this directory with ESP-IDF v6.1.1 activated, run the following command.
+With ESP-IDF v6.1.1 active, run these commands in this example directory. Select the USB Serial/JTAG port for console logs so UART1 can carry RS485 traffic.
 
 ```bash
-idf.py set-target esp32s3 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
 ## Expected Result
@@ -24,4 +26,4 @@ Send a short text message from the peer. The peer receives the same bytes and th
 
 ## Troubleshooting
 
-The board waits for incoming bytes. Send data first and match the 115200 baud rate fixed in the source.
+The board waits for incoming bytes. Send data first and match the 115200 baud rate in the board configuration.

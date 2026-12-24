@@ -12,10 +12,12 @@ ESP32-S3-Touch-LCD-4 with GT911 touch. Optional peers can monitor CAN at 500 kbi
 
 ## How to Run
 
-In this directory with ESP-IDF v6.1.1 activated, run the following command.
+With ESP-IDF v6.1.1 active, run these commands in this example directory. Select the USB Serial/JTAG port for console logs so UART1 can carry RS485 traffic.
 
 ```bash
-idf.py set-target esp32s3 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
 ## Expected Result
@@ -24,4 +26,4 @@ Tap the calculator keys or draw red lines with a finger. The board sends CAN fra
 
 ## Troubleshooting
 
-Phone navigation needs touch input. Keep ESP-Brookesia 0.5.0 with LVGL 9.2.2 and use 2000000 baud for the console.
+Phone navigation needs touch input. Keep ESP-Brookesia 0.5.0 with LVGL 9.2.2.

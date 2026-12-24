@@ -12,10 +12,12 @@ ESP32-S3-Touch-LCD-4 或 ESP32-S3-LCD-4，另接一个设置为 115200 波特率
 
 ## 怎么运行
 
-激活 ESP-IDF v6.1.1 后，在本目录运行以下命令。
+激活 ESP-IDF v6.1.1 后，在示例目录执行以下命令。请选择 USB Serial/JTAG 端口查看日志，UART1 用于 RS485 通信。
 
 ```bash
-idf.py set-target esp32s3 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
 ## 预期现象
@@ -24,4 +26,4 @@ idf.py set-target esp32s3 build flash monitor
 
 ## 常见问题
 
-开发板收到数据后才回显。请从对端主动发送，并使用源码固定的 115200 波特率。
+开发板收到数据后才回显。请从对端主动发送，并使用板卡配置中的 115200 波特率。

@@ -32,7 +32,7 @@ ESP32-S3-Touch-LCD-4 和 ESP32-S3-LCD-4 共用 4 英寸显示屏和扩展接口�
 | 辅助控制 | CH32V003 控制供电、复位、背光和蜂鸣器，采集电池电压 |
 | 时钟与存储卡 | PCF85063A 实时时钟，单线 SDMMC 接口 microSD 卡槽 |
 | 通信 | TWAI/CAN、RS485 |
-| ESP-IDF 显示板级支持包 | [waveshare/esp32_s3_touch_lcd_4](https://components.espressif.com/components/waveshare/esp32_s3_touch_lcd_4) |
+| ESP-IDF 板卡 | [waveshare/waveshare_boards 0.4.1](https://components.espressif.com/components/waveshare/waveshare_boards/versions/0.4.1) · `esp32_s3_touch_lcd_4` |
 
 ## 📦 快速开始
 
@@ -45,7 +45,7 @@ ESP32-S3-Touch-LCD-4 和 ESP32-S3-LCD-4 共用 4 英寸显示屏和扩展接口�
 
 ## 🧪 示例
 
-**ESP-IDF 的 SD 测试会格式化存储卡，请使用空卡。** ESP-IDF 显示示例会通过触摸版 BSP 初始化 GT911，无触摸版需要调整启动流程。
+**ESP-IDF 的 SD 测试会格式化存储卡，请使用空卡。** ESP-IDF 显示示例会通过 Board Manager 初始化 GT911，无触摸版需要调整启动流程。
 
 ### ESP-IDF
 
@@ -88,7 +88,9 @@ ESP32-S3-Touch-LCD-4 和 ESP32-S3-LCD-4 共用 4 英寸显示屏和扩展接口�
 | ESP-IDF | `v6.1.1` | 9 |
 | Arduino-ESP32 | `3.3.11` | 13 |
 
-请参阅[开发板配置](.github/product.json)和各示例的运行说明。
+请将 ESP-IDF 示例和 `examples/esp-idf/common/` 保持在原目录结构内。安装 `esp-bmgr-assist` 后，在示例目录执行 `idf.py bmgr -b esp32_s3_touch_lcd_4`，再按示例说明操作。此[板卡定义](https://github.com/waveshareteam/waveshare_boards/blob/v0.4.1/docs/BOARDS_ZH.md)适用于使用 CH32V003 的型号，4B 的硬件不同。
+
+RS485 和 Brookesia 示例使用 USB Serial/JTAG 输出控制台日志，UART1 专用于 RS485。[开发板配置](.github/product.json)中还列有 Arduino 参数。
 
 ## 📚 资料
 

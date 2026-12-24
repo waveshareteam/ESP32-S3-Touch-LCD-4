@@ -12,10 +12,12 @@
 
 ## 怎么运行
 
-激活 ESP-IDF v6.1.1 后，在本目录运行以下命令。
+激活 ESP-IDF v6.1.1 后，在示例目录执行以下命令。请选择 USB Serial/JTAG 端口查看日志，UART1 用于 RS485 通信。
 
 ```bash
-idf.py set-target esp32s3 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
 ## 预期现象
@@ -24,4 +26,4 @@ idf.py set-target esp32s3 build flash monitor
 
 ## 常见问题
 
-手机界面导航需要触摸输入。请搭配 ESP-Brookesia 0.5.0 和 LVGL 9.2.2，控制台波特率为 2000000。
+手机界面导航需要触摸输入。请搭配 ESP-Brookesia 0.5.0 和 LVGL 9.2.2。

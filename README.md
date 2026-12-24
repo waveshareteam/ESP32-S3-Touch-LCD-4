@@ -32,7 +32,7 @@ The ESP32-S3-Touch-LCD-4 and ESP32-S3-LCD-4 share a 4-inch display and expansion
 | Peripherals | CH32V003 for power, resets, backlight, buzzer and battery ADC |
 | Time and storage | PCF85063A RTC and 1-bit SDMMC microSD slot |
 | Communication | TWAI/CAN and RS485 |
-| ESP-IDF display BSP | [waveshare/esp32_s3_touch_lcd_4](https://components.espressif.com/components/waveshare/esp32_s3_touch_lcd_4) |
+| ESP-IDF board | [waveshare/waveshare_boards 0.4.1](https://components.espressif.com/components/waveshare/waveshare_boards/versions/0.4.1) · `esp32_s3_touch_lcd_4` |
 
 ## 📦 Quick Start
 
@@ -45,7 +45,7 @@ To restore the factory demo, select the `FactoryOnly` file for the exact model i
 
 ## 🧪 Examples
 
-**Use an empty microSD card for the ESP-IDF SD test. It formats the card.** The ESP-IDF display examples initialize GT911 through the touch BSP, so LCD-only boards need an adapted startup sequence.
+**Use an empty microSD card for the ESP-IDF SD test. It formats the card.** The ESP-IDF display examples initialize GT911 through Board Manager, so LCD-only boards need an adapted startup sequence.
 
 ### ESP-IDF
 
@@ -88,7 +88,9 @@ Use the bundled [Arduino libraries](examples/arduino/libraries/) with the suppli
 | ESP-IDF | `v6.1.1` | 9 |
 | Arduino-ESP32 | `3.3.11` | 13 |
 
-See the [board options](.github/product.json) and each example’s setup guide.
+Keep the ESP-IDF example directories together with `examples/esp-idf/common/`. From the example directory, install `esp-bmgr-assist`, run `idf.py bmgr -b esp32_s3_touch_lcd_4` and follow the example guide. Use this [board definition](https://github.com/waveshareteam/waveshare_boards/blob/v0.4.1/docs/BOARDS.md) for the CH32V003 model. The 4B uses different hardware.
+
+The RS485 and Brookesia examples send console logs over USB Serial/JTAG to leave UART1 available for RS485. The [board options](.github/product.json) also list the Arduino settings.
 
 ## 📚 Resources
 

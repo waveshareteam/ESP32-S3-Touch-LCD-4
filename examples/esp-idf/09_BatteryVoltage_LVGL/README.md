@@ -12,10 +12,12 @@ ESP32-S3-Touch-LCD-4 with GT911 touch and a compatible battery.
 
 ## How to Run
 
-In this directory with ESP-IDF v6.1.1 activated, run the following command.
+With ESP-IDF v6.1.1 active, run these commands in this example directory.
 
 ```bash
-idf.py set-target esp32s3 build flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
 ## Expected Result
