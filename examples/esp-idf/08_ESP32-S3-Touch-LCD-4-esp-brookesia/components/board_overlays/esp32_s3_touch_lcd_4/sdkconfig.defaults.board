@@ -1,0 +1,3 @@
+# Keep the original example settings over the board-wide defaults.
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=n
+CONFIG_ESP32S3_DATA_CACHE_LINE_32B=y

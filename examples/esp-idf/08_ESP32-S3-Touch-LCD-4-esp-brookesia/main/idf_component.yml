@@ -1,8 +1,6 @@
-## IDF Component Manager Manifest File
 dependencies:
-  ## Required IDF version
-  idf: ">=5.1.0"
-  waveshare/esp32_s3_touch_lcd_4: "3.0.0"
-  espressif/esp_lvgl_port:
-    version: "^2"
-  espressif/esp-brookesia: "0.4.2"
+  idf: ">=6.1.1"
+  waveshare/waveshare_boards: "0.4.1"
+  espressif/esp_lvgl_port: "2.9.3"
+  espressif/esp-brookesia: "0.5.0"
+  lvgl/lvgl: "9.2.2"

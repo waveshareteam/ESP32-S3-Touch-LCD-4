@@ -1,7 +1,5 @@
-## IDF Component Manager Manifest File
 dependencies:
-  waveshare/esp32_s3_touch_lcd_4:
-    version: "3.0.0"
-  lvgl/lvgl:
-    version: "9.5.0"
-    public: true
+  idf: ">=6.1.1"
+  waveshare/waveshare_boards: "0.4.1"
+  espressif/esp_lvgl_port: "2.9.3"
+  lvgl/lvgl: "9.5.0"

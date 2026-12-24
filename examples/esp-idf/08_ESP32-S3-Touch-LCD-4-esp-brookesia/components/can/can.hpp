@@ -6,9 +6,6 @@
 
 namespace CAN {
 
-// GPIO pins used for CAN communication
-constexpr gpio_num_t TX_GPIO_NUM = GPIO_NUM_6;
-constexpr gpio_num_t RX_GPIO_NUM = GPIO_NUM_0;
 constexpr const char* CAN_TAG = "TWAI Master";
 
 // Transmission and polling intervals

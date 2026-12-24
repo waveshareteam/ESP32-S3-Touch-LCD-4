@@ -1,0 +1,6 @@
+# Standalone peripheral tests used controller 0 on the same pins.
+peripherals:
+  - name: i2c_master
+    config:
+      port: 0
+      intr_priority: 0

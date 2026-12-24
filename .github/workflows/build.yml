@@ -1,0 +1,57 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      examples:
+        description: all, an example directory name, or a repo-relative path
+        default: all
+jobs:
+  build:
+    uses: waveshareteam/esp32-repo-template/.github/workflows/build.yml@v1
+    with:
+      examples: ${{ inputs.examples || 'all' }}
+    permissions:
+      contents: write
+    secrets: inherit
+
+  product-checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: waveshareteam/esp32-repo-template
+          ref: v1
+          path: .ci-template
+          persist-credentials: false
+      - name: Verify checked-in recovery images and product checks
+        run: |
+          python3 .github/checks/verify_firmware_artifacts.py --index
+          PYTHONPATH=.github/checks python3 -m unittest discover -s .github/checks/tests
+      - name: Audit changed and existing documentation
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          config=.ci-template/defaults/markdown-audit.json
+          if [[ "$BASE" =~ ^[a-f0-9]{40}$ && ! "$BASE" =~ ^0+$ ]]; then
+            python3 .github/checks/audit_markdown.py . --config "$config" --base "$BASE"
+          fi
+          python3 .github/checks/audit_markdown.py . --config "$config" --all
+
+  ci-status:
+    if: always()
+    needs: [build, product-checks]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require successful shared builds and product checks
+        run: test "${{ needs.build.result }}" = success && test "${{ needs.product-checks.result }}" = success

@@ -1,42 +1,29 @@
-# RS485 UART Echo Test
+# RS485 echo
 
-[中文](README_CN.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-This example verifies the RS485/UART data path on ESP32-S3-Touch-LCD-4. It uses UART1, echoes any received data back to the external sender, and prints the received string to the debug monitor.
+## What It Does
 
-### Hardware Connection
+Receives bytes on UART1 and sends them back over RS485.
 
-| Signal | Default GPIO | Description |
-| --- | --- | --- |
-| UART TXD | `GPIO44` | Connect to the external RS485/serial RX side |
-| UART RXD | `GPIO43` | Connect to the external RS485/serial TX side |
-| GND | `GND` | Common ground with the external device |
-| Level | 3.3 V | The external serial interface must be 3.3 V compatible |
+## Hardware Required
 
-The default pins come from `main/Kconfig.projbuild`. If your wiring is different, run `idf.py menuconfig` and change UART TXD/RXD under `Echo Example Configuration`.
+ESP32-S3-Touch-LCD-4 or ESP32-S3-LCD-4 and an RS485 peer set to 115200 baud, 8N1.
 
-### Build And Run
+## How to Run
+
+With ESP-IDF v6.1.1 active, run these commands in this example directory. Select the USB Serial/JTAG port for console logs so UART1 can carry RS485 traffic.
 
 ```bash
-cd examples/esp-idf/01_RS485_Test
-idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
-### Expected Behavior
+## Expected Result
 
-1. Open a serial tool connected to the RS485/UART port.
-2. Send text such as `hello`.
-3. The external serial tool receives the same text as an echo.
-4. ESP-IDF monitor prints a log similar to:
+Send a short text message from the peer. The peer receives the same bytes and the monitor prints `Recv str`.
 
-```text
-I (...) UART TEST: Recv str: hello
-```
+## Troubleshooting
 
-### Troubleshooting
-
-- If there is no echo, check that TX/RX are crossed and that the external device uses 3.3 V logic.
-- If there is echo but no monitor log, the UART path is working; the transmitted data may simply not be printable text.
-- If using the onboard RS485 transceiver, verify A/B wiring, termination, and bus direction control according to the product hardware design.
+The board waits for incoming bytes. Send data first and match the 115200 baud rate in the board configuration.

@@ -1,40 +1,29 @@
-# LVGL v9 Demo
+# LVGL 9 benchmark and widgets
 
-[中文](README_CN.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-This example verifies display startup and rendering behavior with LVGL v9 on ESP32-S3-Touch-LCD-4. It starts the Waveshare BSP display stack and runs `lv_demo_benchmark()`.
+## What It Does
 
-ESP32-S3-LCD-4 shares the LCD and peripheral paths but does not populate GT911. The benchmark itself is display-focused, but the BSP startup path is touch-capable; adapt startup if the LCD-only board must skip GT911 probing.
+Recovers the shared I²C bus, starts the managed RGB display and runs the selected LVGL demo.
 
-### Dependencies
+## Hardware Required
 
-| Component | Version |
-| --- | --- |
-| `waveshare/esp32_s3_touch_lcd_4` | `3.0.0` |
-| `lvgl/lvgl` | `9.5.0` |
+ESP32-S3-Touch-LCD-4 with GT911 touch.
 
-### Quick-Reset Handling
+## How to Run
 
-Before starting the display, the example recovers the I2C bus on `GPIO15`/`GPIO7`. This flow addresses quick-reset cases where CH32 or another I2C device has not fully reset, causing later CH32 register writes or display startup to fail.
-
-### Build And Run
+With ESP-IDF v6.1.1 active, run the commands below for the benchmark. For widgets, run `idf.py menuconfig` after board selection and enable **LCD demo → Show interactive widgets instead of the benchmark** before building.
 
 ```bash
-cd examples/esp-idf/07_lvgl_demo_v9
-idf.py set-target esp32s3
-idf.py build
-idf.py -p PORT flash monitor
+python -m pip install --upgrade esp-bmgr-assist
+idf.py bmgr -b esp32_s3_touch_lcd_4
+idf.py build flash monitor
 ```
 
-### Expected Behavior
+## Expected Result
 
-- LCD backlight turns on.
-- The screen runs the LVGL v9 benchmark demo.
-- Serial monitor shows LVGL/BSP startup logs.
-- ESP32-S3-LCD-4 has no touch input even when the benchmark display path is otherwise suitable.
+The benchmark cycles through rendering tests by default. In widgets mode you can operate the controls by touch.
 
-### Troubleshooting
+## Troubleshooting
 
-- If the backlight is dark, run [../ioexpander](../ioexpander/) first to verify CH32 PWM control.
-- If the image or touch orientation is wrong, check BSP version and display rotation configuration.
-- If a normal widget demo is preferred, enable `lv_demo_widgets()` in `main/main.c` and comment out `lv_demo_benchmark()`.
+Board Manager initializes GT911 during display startup. The LCD-only model requires a different input setup.

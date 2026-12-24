@@ -1,0 +1,7 @@
+# Keep the original CH32 driver settings after the board's pull-up recovery.
+peripherals:
+  - name: i2c_master
+    config:
+      enable_internal_pullup: false
+      glitch_count: 0
+      intr_priority: 0

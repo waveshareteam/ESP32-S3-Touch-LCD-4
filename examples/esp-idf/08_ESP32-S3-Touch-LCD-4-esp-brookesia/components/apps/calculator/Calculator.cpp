@@ -1,10 +1,11 @@
+#include <cstring>
 #include <math.h>
 #include <vector>
 #include "Calculator.hpp"
 
 using namespace std;
 
-LV_IMG_DECLARE(img_app_calculator);
+LV_IMAGE_DECLARE(img_app_calculator);
 
 #define KEYBOARD_H_PERCENT      65
 #define KEYBOARD_FONT           &lv_font_montserrat_48
@@ -45,18 +46,19 @@ bool Calculator::run(void)
     int label_h = _height - keyboard_h;
     int text_h = label_h - 2 * LABEL_PAD;
 
-    keyboard = lv_btnmatrix_create(lv_scr_act());
-    lv_btnmatrix_set_map(keyboard, keyboard_map);
-    lv_btnmatrix_set_btn_width(keyboard, 18, 1);
+    keyboard = lv_buttonmatrix_create(lv_screen_active());
+    lv_buttonmatrix_set_map(keyboard, keyboard_map);
+    lv_buttonmatrix_set_button_width(keyboard, 18, 1);
     lv_obj_set_size(keyboard, _width, keyboard_h);
     lv_obj_set_style_text_font(keyboard, KEYBOARD_FONT, 0);
     lv_obj_align(keyboard, LV_ALIGN_BOTTOM_MID, 0, 0);
+    lv_obj_add_flag(keyboard, LV_OBJ_FLAG_SEND_DRAW_TASK_EVENTS);
     lv_obj_add_event_cb(keyboard, keyboard_event_cb, LV_EVENT_ALL, this);
-    lv_btnmatrix_set_btn_ctrl(keyboard, 18, LV_BTNMATRIX_CTRL_CHECKED);
+    lv_buttonmatrix_set_button_ctrl(keyboard, 18, LV_BUTTONMATRIX_CTRL_CHECKED);
     lv_obj_set_style_border_width(keyboard, 0, 0);
     lv_obj_set_style_radius(keyboard, 0, 0);
 
-    lv_obj_t *label_obj = lv_obj_create(lv_scr_act());
+    lv_obj_t *label_obj = lv_obj_create(lv_screen_active());
     lv_obj_set_size(label_obj, _width, label_h);
     lv_obj_align(label_obj, LV_ALIGN_TOP_MID, 0, 0);
 	lv_obj_set_style_radius(label_obj, 0, 0);
@@ -284,21 +286,17 @@ void Calculator::keyboard_event_cb(lv_event_t *e)
     lv_event_code_t code = lv_event_get_code(e);
     Calculator *app= (Calculator *)lv_event_get_user_data(e);
 
-    if (code == LV_EVENT_DRAW_PART_BEGIN) {
-        lv_obj_draw_part_dsc_t * dsc = (lv_obj_draw_part_dsc_t *)lv_event_get_draw_part_dsc(e);
-
-        /* When the button matrix draws the buttons... */
-        if(dsc->class_p == &lv_btnmatrix_class && dsc->type == LV_BTNMATRIX_DRAW_PART_BTN) {
-            /*Change the draw descriptor the 0/1/2/3/7/11/15nd button*/
-            if((dsc->id == 0) || (dsc->id == 1) ||
-               (dsc->id == 2) || (dsc->id == 3) ||
-               (dsc->id == 7) || (dsc->id == 11) ||
-               (dsc->id == 15)) {
-                dsc->label_dsc->color = KEYBOARD_SPECIAL_COLOR;
+    if (code == LV_EVENT_DRAW_TASK_ADDED) {
+        lv_draw_task_t *task = lv_event_get_draw_task(e);
+        lv_draw_label_dsc_t *label = lv_draw_task_get_label_dsc(task);
+        if (label && label->base.part == LV_PART_ITEMS) {
+            const uint32_t id = label->base.id1;
+            if (id <= 3 || id == 7 || id == 11 || id == 15) {
+                label->color = KEYBOARD_SPECIAL_COLOR;
             }
         }
     } else if (code == LV_EVENT_VALUE_CHANGED) {
-        int btn_id = lv_btnmatrix_get_selected_btn(app->keyboard);
+        int btn_id = lv_buttonmatrix_get_selected_button(app->keyboard);
         bool calculate_flag = false;
         bool equal_flag = false;
         double res_num;
@@ -360,7 +358,7 @@ void Calculator::keyboard_event_cb(lv_event_t *e)
                 lv_label_ins_text(
                     app->formula_label,
                     app->formula_len++,
-                    lv_btnmatrix_get_btn_text(app->keyboard, btn_id)
+                    lv_buttonmatrix_get_button_text(app->keyboard, btn_id)
                 );
                 if (btn_id == 15) {
                     calculate_flag = true;
@@ -391,7 +389,7 @@ void Calculator::keyboard_event_cb(lv_event_t *e)
                 lv_label_ins_text(
                     app->formula_label,
                     app->formula_len++,
-                    lv_btnmatrix_get_btn_text(app->keyboard, btn_id)
+                    lv_buttonmatrix_get_button_text(app->keyboard, btn_id)
                 );
                 calculate_flag = true;
             }
